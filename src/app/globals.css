@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+/*
+ * Palette and fonts match the parent site, ranthamboreroutes.com:
+ * gold buttons (#d89848), deep navy (#11202a / #1d394b), warm cream
+ * backgrounds (#f3f0e9 / #eee8dc), near-black text and yellow highlights
+ * (#ffba00). Headings in Cormorant Garamond, body in IBM Plex Serif.
+ * Token names are kept so every component picks the new values up.
+ */
+@theme {
+  --color-sand-50: #faf8f5;
+  --color-sand-100: #f3f0e9;
+  --color-sand-200: #eee8dc;
+  --color-sand-300: #e7c98f;
+  --color-ink: #13151d;
+  --color-muted: #5f5a52;
+  --color-line: #e5ddcd;
+
+  /* "terracotta" is the brand accent: the parent site's gold. */
+  --color-terracotta: #d89848;
+  --color-terracotta-dark: #9a6420;
+  --color-terracotta-50: #fbf3e7;
+
+  /* "indigo" is the parent site's navy. */
+  --color-indigo: #1d394b;
+  --color-indigo-dark: #11202a;
+  --color-indigo-50: #eaf0f3;
+
+  --color-gold: #ffba00;
+  --color-whatsapp: #1f9d55;
+
+  --font-sans: var(--font-plex-serif), ui-serif, Georgia, serif;
+  --font-display: var(--font-cormorant), ui-serif, Georgia, serif;
+
+  --shadow-card: 0 1px 2px rgb(31 26 22 / 0.04), 0 8px 24px -12px rgb(31 26 22 / 0.18);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-sand-50 text-ink font-sans antialiased;
+      }
+  h1, h2, h3 {
+    @apply font-display text-ink;
+    letter-spacing: 0;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-terracotta;
+  }
+  /* Anchor targets clear the sticky header. */
+  [id] { scroll-margin-top: 6rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+}
+
+/* Reusable utilities (Tailwind v4 needs @utility for classes that other rules @apply). */
+@utility container-x {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+@utility eyebrow {
+  @apply text-xs font-semibold tracking-[0.18em] uppercase text-terracotta-dark;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors duration-150 disabled:opacity-60;
+}
+@utility btn-primary { @apply btn bg-terracotta text-indigo-dark hover:bg-terracotta-dark hover:text-white; }
+@utility btn-dark { @apply btn bg-indigo text-white hover:bg-indigo-dark; }
+@utility btn-ghost { @apply btn border border-ink/15 bg-white/70 text-ink hover:bg-white; }
+@utility btn-light { @apply btn bg-white text-ink hover:bg-sand-100; }
+@utility btn-outline-light { @apply btn border border-white/60 text-white hover:bg-white/10; }
+@utility card {
+  @apply rounded-2xl bg-white shadow-card ring-1 ring-line/70;
+}
+@utility field {
+  @apply block w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-[0.95rem] text-ink placeholder:text-muted/70 focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 focus:outline-none;
+}
+@utility label { @apply mb-1.5 block text-sm font-medium text-ink; }
+
+@layer components {
+  /* Long-form content (experiences, guides, blog). */
+  .prose-rr { @apply text-[1.0625rem] leading-[1.75] text-ink/90; }
+  .prose-rr > * + * { @apply mt-5; }
+  .prose-rr h2 { @apply mt-12 text-2xl sm:text-3xl leading-tight; }
+  .prose-rr h3 { @apply mt-8 text-xl; }
+  .prose-rr ul { @apply list-disc space-y-2 pl-5 marker:text-terracotta-dark; }
+  .prose-rr ol { @apply list-decimal space-y-2 pl-5 marker:text-terracotta-dark marker:font-semibold; }
+  .prose-rr :where(p, li, td, th) > a, .prose-rr :where(p, li) > strong > a { @apply font-medium text-terracotta-dark underline decoration-terracotta/30 underline-offset-[3px] hover:decoration-terracotta; }
+  .prose-rr strong { @apply font-semibold text-ink; }
+}
+
+@layer components {
+  .prose-rr table { @apply w-full border-collapse overflow-hidden rounded-xl text-left text-[0.95rem] ring-1 ring-line; }
+  .prose-rr thead { @apply bg-sand-100; }
+  .prose-rr th, .prose-rr td { @apply border-b border-line px-4 py-3 align-top; }
+}
