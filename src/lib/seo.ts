@@ -5,12 +5,11 @@ import { getImage } from "./images";
 
 export const absoluteUrl = (path: string) => new URL(path, site.url).toString();
 
-/** Strip the inline markup used in content ([text](url), **bold**, {{placeholder}}). */
+/** Strip the inline markup used in content ([text](url), **bold**). */
 export const plain = (s: string) =>
   s
     .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-    .replace(/\*\*([^*]+)\*\*/g, "$1")
-    .replace(/\{\{([^}]+)\}\}/g, "[$1]");
+    .replace(/\*\*([^*]+)\*\*/g, "$1");
 
 export function pageMetadata(opts: {
   title: string;
@@ -48,8 +47,8 @@ export function travelAgencyLd() {
     "@id": absoluteUrl("/#agency"),
     name: site.name,
     url: site.url,
-    logo: absoluteUrl("/icon.svg"),
-    image: absoluteUrl(getImage("hero")?.src ?? "/icon.svg"),
+    logo: absoluteUrl("/logo.png"),
+    image: absoluteUrl(getImage("hero")?.src ?? "/logo.png"),
     description: "Private Rajasthan tours with a car, driver and hand-picked hotels.",
     areaServed: { "@type": "State", name: "Rajasthan" },
     ...(site.phone && { telephone: site.phone }),

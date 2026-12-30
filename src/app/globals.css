@@ -1,38 +1,38 @@
 @import "tailwindcss";
 
 /*
- * Palette and fonts match the parent site, ranthamboreroutes.com:
- * gold buttons (#d89848), deep navy (#11202a / #1d394b), warm cream
- * backgrounds (#f3f0e9 / #eee8dc), near-black text and yellow highlights
- * (#ffba00). Headings in Cormorant Garamond, body in IBM Plex Serif.
+ * Palette comes from the logo: its yellow-gold (#cbc216) and black, with
+ * neutrals tinted to match. The gold is too light for text on a pale
+ * background, so use terracotta-dark there, and dark text on gold fills.
+ * Headings in Cormorant Garamond, body in IBM Plex Serif.
  * Token names are kept so every component picks the new values up.
  */
 @theme {
-  --color-sand-50: #faf8f5;
-  --color-sand-100: #f3f0e9;
-  --color-sand-200: #eee8dc;
-  --color-sand-300: #e7c98f;
-  --color-ink: #13151d;
-  --color-muted: #5f5a52;
-  --color-line: #e5ddcd;
+  --color-sand-50: #fafaf5;
+  --color-sand-100: #f3f3e8;
+  --color-sand-200: #eaeadb;
+  --color-sand-300: #e3dd7a;
+  --color-ink: #12130d;
+  --color-muted: #5b5a4e;
+  --color-line: #e0dfcb;
 
-  /* "terracotta" is the brand accent: the parent site's gold. */
-  --color-terracotta: #d89848;
-  --color-terracotta-dark: #9a6420;
-  --color-terracotta-50: #fbf3e7;
+  /* "terracotta" is the brand accent: the logo gold. */
+  --color-terracotta: #cbc216;
+  --color-terracotta-dark: #696400;
+  --color-terracotta-50: #faf9e3;
 
-  /* "indigo" is the parent site's navy. */
-  --color-indigo: #1d394b;
-  --color-indigo-dark: #11202a;
-  --color-indigo-50: #eaf0f3;
+  /* "indigo" is the dark brand colour: the logo black, slightly warmed. */
+  --color-indigo: #25261c;
+  --color-indigo-dark: #13140c;
+  --color-indigo-50: #f1f1e6;
 
-  --color-gold: #ffba00;
+  --color-gold: #cbc216;
   --color-whatsapp: #1f9d55;
 
   --font-sans: var(--font-plex-serif), ui-serif, Georgia, serif;
   --font-display: var(--font-cormorant), ui-serif, Georgia, serif;
 
-  --shadow-card: 0 1px 2px rgb(31 26 22 / 0.04), 0 8px 24px -12px rgb(31 26 22 / 0.18);
+  --shadow-card: 0 1px 2px rgb(18 19 13 / 0.04), 0 8px 24px -12px rgb(18 19 13 / 0.18);
 }
 
 @layer base {

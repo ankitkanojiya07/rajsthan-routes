@@ -1,7 +1,6 @@
 import { destinations } from "@/data/destinations";
 import { site, whatsappLink } from "@/data/site";
 import { EnquiryForm } from "./EnquiryForm";
-import { Placeholder } from "./Placeholder";
 
 /** "Get your free itinerary" block used on the home page, contact page and at the bottom of content pages. */
 export function EnquirySection({
@@ -41,31 +40,27 @@ export function EnquirySection({
             <li className="flex gap-3">
               <span className="grid size-7 shrink-0 place-items-center rounded-full bg-terracotta text-sm font-semibold text-indigo-dark">4</span>
               <span className="pt-0.5">
-                Pay {site.depositPercent ? `${site.depositPercent}%` : <Placeholder label="X%" />} to confirm. Your driver meets you on day 1.
+                Pay {site.depositPercent ? `${site.depositPercent}%` : "a deposit"} to confirm. Your driver meets you on day 1.
               </span>
             </li>
           </ol>
           <div className="mt-8 space-y-1 text-sm">
-            <p>
-              <span className="text-muted">WhatsApp: </span>
-              {wa ? (
+            {wa && (
+              <p>
+                <span className="text-muted">WhatsApp: </span>
                 <a href={wa} className="font-semibold text-whatsapp hover:underline" target="_blank" rel="noopener noreferrer">
                   Message us
                 </a>
-              ) : (
-                <Placeholder label="WhatsApp number" />
-              )}
-            </p>
-            <p>
-              <span className="text-muted">Email: </span>
-              {site.email ? (
+              </p>
+            )}
+            {site.email && (
+              <p>
+                <span className="text-muted">Email: </span>
                 <a href={`mailto:${site.email}`} className="font-semibold hover:underline">
                   {site.email}
                 </a>
-              ) : (
-                <Placeholder label="email" />
-              )}
-            </p>
+              </p>
+            )}
           </div>
         </div>
         <EnquiryForm cities={destinations.map((d) => d.name)} source={source} defaultCities={defaultCities} whatsappHref={wa} />

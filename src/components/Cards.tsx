@@ -23,7 +23,7 @@ export function PackageCard({ p, headingLevel = "h3" }: { p: TourPackage; headin
   return (
     <article className="card group flex flex-col overflow-hidden">
       <Link href={`/tour-packages/${p.slug}/`} className="relative block aspect-[4/3] overflow-hidden" tabIndex={-1} aria-hidden>
-        <Img name={p.image} sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" className="transition-transform duration-500 group-hover:scale-[1.03]" />
+        <Img name={p.image} sizes="(min-width: 1024px) 440px, (min-width: 640px) 55vw, 110vw" className="transition-transform duration-500 group-hover:scale-[1.03]" />
         <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-xs font-semibold text-ink shadow-sm">
           {durationLabel(p)}
         </span>
@@ -53,8 +53,9 @@ export function DestinationTile({ d, size = "md" }: { d: Destination; size?: "md
       href={`/destinations/${d.slug}/`}
       className={`group relative isolate flex overflow-hidden rounded-2xl ${size === "lg" ? "aspect-[4/5] sm:aspect-auto sm:min-h-[22rem]" : "aspect-[4/5]"}`}
     >
-      <Img name={d.image} sizes="(min-width: 1024px) 300px, 50vw" className="-z-10 transition-transform duration-500 group-hover:scale-105" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+      {/* Landscape photos fill a tall tile, so they render about twice as wide as the tile. */}
+      <Img name={d.image} sizes="(min-width: 1024px) 600px, 100vw" className="-z-10 transition-transform duration-500 group-hover:scale-105" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/35 via-35% to-transparent to-65%" />
       <div className="mt-auto p-4 sm:p-5">
         <h3 className="font-display text-xl text-white sm:text-2xl">{d.name}</h3>
         <p className="mt-1 text-sm leading-snug text-white/85">{d.tagline}</p>
@@ -67,7 +68,7 @@ export function ExperienceCard({ e }: { e: Experience }) {
   return (
     <Link href={`/experiences/${e.slug}/`} className="card group flex overflow-hidden">
       <div className="relative w-28 shrink-0 overflow-hidden sm:w-36">
-        <Img name={e.image} sizes="150px" className="transition-transform duration-500 group-hover:scale-105" />
+        <Img name={e.image} sizes="240px" className="transition-transform duration-500 group-hover:scale-105" />
       </div>
       <div className="p-4 sm:p-5">
         <h3 className="text-lg leading-snug group-hover:text-terracotta-dark">{e.name}</h3>

@@ -1,7 +1,7 @@
 /**
  * Business details. Every `null` is something the content document marked as
- * missing. The site shows a visible [placeholder] wherever a null is used, so
- * nothing launches half-filled by accident. See PLACEHOLDERS.md for the list.
+ * missing. The site leaves out a detail while it is null and shows it once it is
+ * filled in. See PLACEHOLDERS.md for the list.
  *
  * Use exactly the same name, address and phone number as your Google Business
  * Profile (NAP consistency helps local rankings).
@@ -78,7 +78,13 @@ export const reviews: {
 /** Team members for the About page. Hidden while empty. */
 export const team: { name: string; role: string; line: string; photo?: string }[] = [];
 
-export const whatsappMessage = "Hi, I'd like a Rajasthan tour plan for [dates].";
+/** Office address on one line, leaving out anything not set. */
+export const addressLine = [site.address.street, site.address.city, site.address.state, site.address.pin].filter(Boolean).join(", ");
+
+/** Google Maps embed: your own embed URL if set, otherwise a search for the office address. */
+export const mapUrl = site.mapEmbedUrl ?? `https://www.google.com/maps?q=${encodeURIComponent(addressLine)}&output=embed`;
+
+export const whatsappMessage = "Hi, I'd like a Rajasthan tour plan. My travel dates are: ";
 
 export function whatsappLink(message = whatsappMessage): string | null {
   if (!site.whatsapp) return null;

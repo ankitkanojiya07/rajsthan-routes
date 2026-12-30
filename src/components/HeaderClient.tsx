@@ -54,13 +54,13 @@ export function HeaderClient({ mainNav, secondaryNav }: { mainNav: NavItem[]; se
 
   return (
     <header className="sticky top-0 z-50 border-b border-line/80 bg-sand-50/90 backdrop-blur supports-[backdrop-filter]:bg-sand-50/75">
-      <div className="container-x flex h-16 items-center gap-6 lg:h-[4.5rem]">
+      <div className="container-x flex h-16 items-center gap-6 lg:gap-3 xl:gap-6 lg:h-[4.5rem]">
         <Link href="/" className="shrink-0" aria-label="RajasthanRoutes home">
           <Logo />
         </Link>
 
         <nav ref={navRef} aria-label="Main" className="hidden flex-1 lg:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center xl:gap-1">
             {mainNav.map((item) =>
               item.children ? (
                 <li key={item.label} className="relative" onMouseLeave={() => setOpenMenu(null)}>
@@ -70,7 +70,7 @@ export function HeaderClient({ mainNav, secondaryNav }: { mainNav: NavItem[]; se
                     aria-haspopup="true"
                     onClick={() => setOpenMenu(openMenu === item.label ? null : item.label)}
                     onMouseEnter={() => setOpenMenu(item.label)}
-                    className={`flex items-center gap-1 rounded-full px-3 py-2 text-[0.92rem] font-medium transition-colors hover:text-terracotta-dark ${
+                    className={`flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-2 text-[0.875rem] xl:px-3 xl:text-[0.92rem] font-medium transition-colors hover:text-terracotta-dark ${
                       isActive(item.href) ? "text-terracotta-dark" : "text-ink"
                     }`}
                   >
@@ -103,7 +103,7 @@ export function HeaderClient({ mainNav, secondaryNav }: { mainNav: NavItem[]; se
                   <Link
                     href={item.href}
                     aria-current={isActive(item.href) ? "page" : undefined}
-                    className={`block rounded-full px-3 py-2 text-[0.92rem] font-medium transition-colors hover:text-terracotta-dark ${
+                    className={`block whitespace-nowrap rounded-full px-2 py-2 text-[0.875rem] xl:px-3 xl:text-[0.92rem] font-medium transition-colors hover:text-terracotta-dark ${
                       isActive(item.href) ? "text-terracotta-dark" : "text-ink"
                     }`}
                   >
@@ -125,7 +125,7 @@ export function HeaderClient({ mainNav, secondaryNav }: { mainNav: NavItem[]; se
               </li>
             ))}
           </ul>
-          <Link href="/contact-us/#enquiry" className="btn-primary hidden sm:inline-flex">
+          <Link href="/contact-us/#enquiry" className="btn-primary hidden whitespace-nowrap sm:inline-flex">
             Enquire Now
           </Link>
           <button

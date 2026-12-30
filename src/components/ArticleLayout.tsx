@@ -54,7 +54,7 @@ export function ArticleLayout({
                   <li key={s}>
                     <Link href={`/tour-packages/${s}/`} className="group flex gap-3 p-4 hover:bg-sand-50">
                       <div className="relative size-16 shrink-0 overflow-hidden rounded-lg">
-                        <Img name={p.image} sizes="64px" />
+                        <Img name={p.image} sizes="128px" />
                       </div>
                       <div className="min-w-0">
                         <p className="font-semibold leading-snug group-hover:text-terracotta-dark">{p.name}</p>

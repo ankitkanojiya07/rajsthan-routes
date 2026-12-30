@@ -1,7 +1,5 @@
 /** Shared between the form (client) and the API route (server). No server-only imports here. */
 
-export const hotelCategories = ["3★", "4★", "5★", "Heritage"] as const;
-
 export type Enquiry = {
   name: string;
   phone: string;
@@ -9,9 +7,7 @@ export type Enquiry = {
   startDate: string;
   endDate: string;
   adults: number;
-  children: number;
   cities: string[];
-  hotel: (typeof hotelCategories)[number] | "";
   message: string;
   /** Page or package the enquiry came from. */
   source: string;
@@ -35,9 +31,7 @@ export function parseEnquiry(input: Record<string, unknown>): { data: Enquiry; e
     startDate: str(input.startDate, 10),
     endDate: str(input.endDate, 10),
     adults: int(input.adults, 1, 50),
-    children: int(input.children, 0, 50),
     cities: Array.isArray(input.cities) ? input.cities.map((c) => str(c, 40)).filter(Boolean).slice(0, 12) : [],
-    hotel: (hotelCategories as readonly string[]).includes(str(input.hotel)) ? (str(input.hotel) as Enquiry["hotel"]) : "",
     message: str(input.message, 3000),
     source: str(input.source, 200),
     website: str(input.website, 200),
@@ -57,9 +51,8 @@ export function enquirySummary(e: Enquiry): string {
     `Phone/WhatsApp: ${e.phone}`,
     `Email: ${e.email}`,
     `Dates: ${e.startDate || "?"} to ${e.endDate || "?"}`,
-    `Travellers: ${e.adults} adults, ${e.children} children`,
+    `Adults: ${e.adults}`,
     `Cities: ${e.cities.join(", ") || "Not sure yet"}`,
-    `Hotel category: ${e.hotel || "Not specified"}`,
     `Message: ${e.message || "-"}`,
     `From page: ${e.source}`,
   ].join("\n");

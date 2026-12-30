@@ -26,7 +26,7 @@ const pages: Page[] = [
 
 const routes = new Set([
   "/", "/destinations/", "/tour-packages/", "/experiences/", "/plan-your-trip/", "/blog/",
-  "/about-us/", "/contact-us/", "/privacy-policy/", "/terms-and-cancellation/", "/image-credits/",
+  "/about-us/", "/contact-us/", "/privacy-policy/", "/terms-and-conditions/", "/refund-policy/", "/llm-info/", "/image-credits/",
   ...pages.map((p) => p.path),
 ]);
 
@@ -49,6 +49,7 @@ for (const p of pages) {
   for (const m of p.text.matchAll(/\]\((\/[^)#]*)(#[^)]*)?\)/g)) {
     if (!routes.has(m[1]!)) fail(p.path, `broken internal link ${m[1]}`);
   }
+  if (/\{\{|\[X%\]/.test(p.text)) fail(p.path, "unfilled placeholder in content");
   if (p.image && !credits[p.image]?.alt) fail(p.path, `image "${p.image}" missing or has no alt text`);
 }
 

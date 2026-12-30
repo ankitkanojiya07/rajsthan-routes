@@ -1,15 +1,17 @@
 import { NextResponse } from "next/server";
+import nodemailer from "nodemailer";
 import { enquirySummary, parseEnquiry } from "@/lib/enquiry";
 
 /**
- * Receives enquiry-form submissions and emails them via Resend.
+ * Receives enquiry-form submissions and emails them via Gmail SMTP.
  *
- * Set in the hosting environment:
- *   RESEND_API_KEY      API key from resend.com (free tier is enough)
- *   ENQUIRY_TO_EMAIL    where enquiries go, e.g. your sales inbox
- *   ENQUIRY_FROM_EMAIL  a sender on a domain verified in Resend, e.g. "RajasthanRoutes <enquiries@rajasthanroutes.com>"
+ * Set in .env locally and in the hosting environment:
+ *   MAIL_USER  Gmail address that sends the email
+ *   MAIL_PASS  Google app password for that account (not the login password)
+ *   MAIL_TO    where enquiries go, e.g. your sales inbox
+ *   MAIL_CC    optional; address(es) to copy, comma-separated
  *
- * Without these, development logs the enquiry to the console, and production
+ * Without the first three, development logs the enquiry to the console, and production
  * returns 503 so the visitor is told to use WhatsApp/phone instead of the
  * enquiry being silently lost.
  */
@@ -30,31 +32,36 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, errors }, { status: 422 });
   }
 
-  const { RESEND_API_KEY, ENQUIRY_TO_EMAIL, ENQUIRY_FROM_EMAIL } = process.env;
+  const { MAIL_USER, MAIL_PASS, MAIL_TO, MAIL_CC } = process.env;
 
-  if (!RESEND_API_KEY || !ENQUIRY_TO_EMAIL || !ENQUIRY_FROM_EMAIL) {
+  if (!MAIL_USER || !MAIL_PASS || !MAIL_TO) {
     if (process.env.NODE_ENV !== "production") {
       console.info("[enquiry] Email not configured; enquiry received:\n" + enquirySummary(data));
       return NextResponse.json({ ok: true });
     }
-    console.error("[enquiry] RESEND_API_KEY / ENQUIRY_TO_EMAIL / ENQUIRY_FROM_EMAIL not set; enquiry not delivered.");
+    console.error("[enquiry] MAIL_USER / MAIL_PASS / MAIL_TO not set; enquiry not delivered.");
     return NextResponse.json({ ok: false, error: "not_configured" }, { status: 503 });
   }
 
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      from: ENQUIRY_FROM_EMAIL,
-      to: [ENQUIRY_TO_EMAIL],
-      reply_to: data.email,
-      subject: `New Rajasthan enquiry: ${data.name} (${data.adults + data.children} pax${data.startDate ? `, ${data.startDate}` : ""})`,
+  try {
+    const transport = nodemailer.createTransport({
+      host: "smtp.gmail.com",
+      port: 465,
+      secure: true,
+      auth: { user: MAIL_USER, pass: MAIL_PASS },
+      connectionTimeout: 10_000,
+      socketTimeout: 15_000,
+    });
+    await transport.sendMail({
+      from: { name: "RajasthanRoutes", address: MAIL_USER },
+      to: MAIL_TO,
+      cc: MAIL_CC || undefined,
+      replyTo: data.email,
+      subject: `New Rajasthan enquiry: ${data.name} (${data.adults} adult${data.adults === 1 ? "" : "s"}${data.startDate ? `, ${data.startDate}` : ""})`,
       text: enquirySummary(data),
-    }),
-  });
-
-  if (!res.ok) {
-    console.error("[enquiry] Resend error", res.status, await res.text());
+    });
+  } catch (err) {
+    console.error("[enquiry] Email send failed", err);
     return NextResponse.json({ ok: false, error: "send_failed" }, { status: 502 });
   }
   return NextResponse.json({ ok: true });

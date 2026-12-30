@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { hotelCategories, type EnquiryErrors } from "@/lib/enquiry";
+import type { EnquiryErrors } from "@/lib/enquiry";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -100,13 +100,9 @@ export function EnquiryForm({
           <input id="endDate" name="endDate" type="date" className="field" {...aria("endDate")} />
           {err("endDate")}
         </div>
-        <div>
+        <div className="sm:col-span-2">
           <label htmlFor="adults" className="label">Adults</label>
           <input id="adults" name="adults" type="number" min={1} max={50} defaultValue={2} className="field" />
-        </div>
-        <div>
-          <label htmlFor="children" className="label">Children</label>
-          <input id="children" name="children" type="number" min={0} max={50} defaultValue={0} className="field" />
         </div>
 
         <fieldset className="sm:col-span-2">
@@ -128,20 +124,6 @@ export function EnquiryForm({
                 </button>
               );
             })}
-          </div>
-        </fieldset>
-
-        <fieldset className="sm:col-span-2">
-          <legend className="label">Hotel category</legend>
-          <div className="flex flex-wrap gap-2">
-            {hotelCategories.map((h) => (
-              <label key={h} className="cursor-pointer">
-                <input type="radio" name="hotel" value={h} className="peer sr-only" />
-                <span className="inline-block rounded-full border border-line bg-sand-50 px-3.5 py-1.5 text-sm peer-checked:border-indigo peer-checked:bg-indigo peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-terracotta">
-                  {h}
-                </span>
-              </label>
-            ))}
           </div>
         </fieldset>
 

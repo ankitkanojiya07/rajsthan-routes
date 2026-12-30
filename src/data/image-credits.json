@@ -1,19 +1,19 @@
 {
   "hero": {
-    "src": "/images/hero.jpg",
-    "width": 2000,
-    "height": 1815,
-    "alt": "Amber Fort, Jaipur, reflected in Maota Lake on a clear morning",
-    "title": "File:20191219 Fort Amber, Amer, Jaipur 0955 9481.jpg",
-    "author": "Jakub Hałun",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:20191219_Fort_Amber,_Amer,_Jaipur_0955_9481.jpg"
+    "src": "/images/hd/hero.jpg",
+    "width": 2880,
+    "height": 1800,
+    "alt": "Golden walls and domed pavilions of Amber Fort, Jaipur, in sunlight",
+    "title": "File:Jaipur 03-2016 05 Amber Fort.jpg",
+    "author": "A.Savin",
+    "license": "Free Art License",
+    "licenseUrl": "http://artlibre.org/licence/lal/en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jaipur_03-2016_05_Amber_Fort.jpg"
   },
   "amber-fort": {
-    "src": "/images/amber-fort.jpg",
-    "width": 2000,
-    "height": 1333,
+    "src": "/images/hd/amber-fort.jpg",
+    "width": 2880,
+    "height": 1920,
     "alt": "Amber Fort palace walls and bastions on the hillside at Amer, Jaipur",
     "title": "File:Amber Fort Jaipur 01.jpg",
     "author": "Rijin S",
@@ -22,20 +22,20 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amber_Fort_Jaipur_01.jpg"
   },
   "jaipur": {
-    "src": "/images/jaipur.jpg",
-    "width": 2000,
-    "height": 1500,
-    "alt": "Pink sandstone facade of Hawa Mahal, the Palace of Winds, in Jaipur",
-    "title": "File:Hawa Mahal east facade (14-07-2022).jpg",
-    "author": "Chainwit",
+    "src": "/images/hd/jaipur.jpg",
+    "width": 2880,
+    "height": 2160,
+    "alt": "Pink sandstone facade and windows of Hawa Mahal, Jaipur, under a blue sky",
+    "title": "File:East facade Hawa Mahal Jaipur from ground level (July 2022) - img 01.jpg",
+    "author": "Chainwit.",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hawa_Mahal_east_facade_(14-07-2022).jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:East_facade_Hawa_Mahal_Jaipur_from_ground_level_(July_2022)_-_img_01.jpg"
   },
   "udaipur": {
-    "src": "/images/udaipur.jpg",
-    "width": 2000,
-    "height": 1138,
+    "src": "/images/hd/udaipur.jpg",
+    "width": 2880,
+    "height": 1639,
     "alt": "City Palace Udaipur on the shore of Lake Pichola in golden evening light",
     "title": "File:20191207 City Palace, Udaipur 1701 7325.jpg",
     "author": "Jakub Hałun",
@@ -44,20 +44,20 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:20191207_City_Palace,_Udaipur_1701_7325.jpg"
   },
   "jodhpur": {
-    "src": "/images/jodhpur.jpg",
-    "width": 2000,
-    "height": 1500,
-    "alt": "Mehrangarh Fort on its hilltop above the blue houses of Jodhpur at dawn",
-    "title": "File:Mehrangarh Fort and the Blue City at dawn, Jodhpur.jpg",
-    "author": "Reema Jalihal",
+    "src": "/images/hd/jodhpur.jpg",
+    "width": 2880,
+    "height": 1620,
+    "alt": "Mehrangarh Fort above the blue city of Jodhpur, with a stepped lake below",
+    "title": "File:Fort w Jodhpurze.jpg",
+    "author": "Dlinemedia",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mehrangarh_Fort_and_the_Blue_City_at_dawn,_Jodhpur.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fort_w_Jodhpurze.jpg"
   },
   "jaisalmer": {
-    "src": "/images/jaisalmer.jpg",
-    "width": 2000,
-    "height": 1169,
+    "src": "/images/hd/jaisalmer.jpg",
+    "width": 2880,
+    "height": 1684,
     "alt": "Golden sandstone bastions of Jaisalmer Fort (Sonar Qila) under a blue sky",
     "title": "File:Jaisalmer Fort, India.jpg",
     "author": "Clément Bardot",
@@ -66,31 +66,31 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jaisalmer_Fort,_India.jpg"
   },
   "pushkar": {
-    "src": "/images/pushkar.jpg",
-    "width": 2000,
-    "height": 1329,
-    "alt": "White temples and bathing ghats on the shore of Pushkar Lake, Rajasthan",
-    "title": "File:Pushkar India 03.jpg",
-    "author": "Philip Nalangan",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pushkar_India_03.jpg"
-  },
-  "ranthambore": {
-    "src": "/images/ranthambore.jpg",
-    "width": 2000,
-    "height": 1333,
-    "alt": "Padam Talao lake and dry forest inside Ranthambore National Park, Rajasthan",
-    "title": "File:Padam Talao.jpg",
-    "author": "Kushal Kingshuk",
+    "src": "/images/hd/pushkar.jpg",
+    "width": 2880,
+    "height": 1915,
+    "alt": "Sunset over Pushkar Lake with a hilltop temple in silhouette, Rajasthan",
+    "title": "File:20191214 Zachód słońca nad jeziorem Puszkar 1721 8613.jpg",
+    "author": "Jakub Hałun",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Padam_Talao.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:20191214_Zach%C3%B3d_s%C5%82o%C5%84ca_nad_jeziorem_Puszkar_1721_8613.jpg"
+  },
+  "ranthambore": {
+    "src": "/images/hd/ranthambore.jpg",
+    "width": 2880,
+    "height": 1920,
+    "alt": "Spotted deer stag with tall antlers in Ranthambore National Park",
+    "title": "File:067 Chital in Ranthambore National Park Photo by Giles Laurent.jpg",
+    "author": "Giles Laurent",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:067_Chital_in_Ranthambore_National_Park_Photo_by_Giles_Laurent.jpg"
   },
   "tiger-safari": {
-    "src": "/images/tiger-safari.jpg",
-    "width": 2000,
-    "height": 1450,
+    "src": "/images/hd/tiger-safari.jpg",
+    "width": 2880,
+    "height": 2088,
     "alt": "Bengal tiger walking through dry forest in Ranthambore National Park",
     "title": "File:Bengal Tiger (Ranthambore National Park).jpg",
     "author": "Arjun Bharioke",
@@ -99,9 +99,9 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bengal_Tiger_(Ranthambore_National_Park).jpg"
   },
   "mount-abu": {
-    "src": "/images/mount-abu.jpg",
-    "width": 2000,
-    "height": 1500,
+    "src": "/images/hd/mount-abu.jpg",
+    "width": 2880,
+    "height": 2160,
     "alt": "Nakki Lake in Mount Abu with Toad Rock hill under a clear blue sky",
     "title": "File:Nakki Lake-Mount Abu.jpg",
     "author": "Arunsbhat",
@@ -110,9 +110,9 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nakki_Lake-Mount_Abu.jpg"
   },
   "bikaner": {
-    "src": "/images/bikaner.jpg",
-    "width": 2000,
-    "height": 1329,
+    "src": "/images/hd/bikaner.jpg",
+    "width": 2880,
+    "height": 1915,
     "alt": "Red sandstone walls and palace of Junagarh Fort in Bikaner, Rajasthan",
     "title": "File:20191211 Junagarh Fort, Bikaner, India 1547 8077 DxO.jpg",
     "author": "Jakub Hałun",
@@ -121,31 +121,31 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:20191211_Junagarh_Fort,_Bikaner,_India_1547_8077_DxO.jpg"
   },
   "chittorgarh": {
-    "src": "/images/chittorgarh.jpg",
-    "width": 2000,
-    "height": 1125,
-    "alt": "Vijay Stambh, the Tower of Victory, inside Chittorgarh Fort, Rajasthan",
-    "title": "File:Vijay Stambh 22.jpg",
-    "author": "Akhil213",
+    "src": "/images/hd/chittorgarh.jpg",
+    "width": 2880,
+    "height": 1920,
+    "alt": "Carved golden stone of a tower at Chittorgarh Fort, seen from below",
+    "title": "File:Chittor Fort - Chittorgarh - Rajasthan - 002.jpg",
+    "author": "Rupeshsarkar",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vijay_Stambh_22.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chittor_Fort_-_Chittorgarh_-_Rajasthan_-_002.jpg"
   },
   "kumbhalgarh": {
-    "src": "/images/kumbhalgarh.jpg",
-    "width": 2000,
-    "height": 1500,
-    "alt": "Kumbhalgarh Fort walls winding over the green Aravalli hills, Rajasthan",
-    "title": "File:Kumbhalgarh Fort walls as viewed from the Palace.jpg",
-    "author": "Sreesarkar",
+    "src": "/images/hd/kumbhalgarh.jpg",
+    "width": 2880,
+    "height": 1920,
+    "alt": "Kumbhalgarh Fort on its hilltop in warm sunlight under a deep blue sky",
+    "title": "File:Kumbalgarh fort from a distance.JPG",
+    "author": "Uncle Alf",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kumbhalgarh_Fort_walls_as_viewed_from_the_Palace.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kumbalgarh_fort_from_a_distance.JPG"
   },
   "desert-safari": {
-    "src": "/images/desert-safari.jpg",
-    "width": 2000,
-    "height": 1232,
+    "src": "/images/hd/desert-safari.jpg",
+    "width": 2880,
+    "height": 1775,
     "alt": "Saddled camel resting on golden sand dunes in the Thar Desert, Rajasthan",
     "title": "File:Dromedary in Thar desert.jpg",
     "author": "Clément Bardot",
@@ -154,9 +154,9 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dromedary_in_Thar_desert.jpg"
   },
   "thar-desert": {
-    "src": "/images/thar-desert.jpg",
-    "width": 2000,
-    "height": 1329,
+    "src": "/images/hd/thar-desert.jpg",
+    "width": 2880,
+    "height": 1915,
     "alt": "Rippled sand dunes of the Thar Desert near Jaisalmer at sunset",
     "title": "File:Sunset Sand Dunes Jaisalmer Dec14 DSC 6540.jpg",
     "author": "Timothy A. Gonsalves",
@@ -165,9 +165,9 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sunset_Sand_Dunes_Jaisalmer_Dec14_DSC_6540.jpg"
   },
   "heritage-hotels": {
-    "src": "/images/heritage-hotels.jpg",
-    "width": 2000,
-    "height": 1488,
+    "src": "/images/hd/heritage-hotels.jpg",
+    "width": 2880,
+    "height": 2143,
     "alt": "Umaid Bhawan Palace in Jodhpur, a royal residence and heritage palace hotel",
     "title": "File:Umaid Bhawan, Jodhpur.jpg",
     "author": "Yann",
@@ -176,20 +176,20 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Umaid_Bhawan,_Jodhpur.jpg"
   },
   "festivals": {
-    "src": "/images/festivals.jpg",
-    "width": 2000,
-    "height": 1125,
-    "alt": "Decorated camels feeding at the Pushkar Camel Fair grounds, Rajasthan",
-    "title": "File:Pushkar Camel Fair-2026. 05.jpg",
-    "author": "Harvinder Chandigarh",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pushkar_Camel_Fair-2026._05.jpg"
+    "src": "/images/hd/festivals.jpg",
+    "width": 2880,
+    "height": 2182,
+    "alt": "Camel pulling a cart with a bright red decorated canopy in Pushkar, Rajasthan",
+    "title": "File:20191215 Camel-drawn cart, Pushkar 1433 8812 DxO.jpg",
+    "author": "Jakub Hałun",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:20191215_Camel-drawn_cart,_Pushkar_1433_8812_DxO.jpg"
   },
   "food": {
-    "src": "/images/food.jpg",
-    "width": 2000,
-    "height": 1657,
+    "src": "/images/hd/food.jpg",
+    "width": 2880,
+    "height": 2387,
     "alt": "Rajasthani dal baati churma served with chutney and green chillies",
     "title": "File:\"Delectable Dal Baati Churma\".jpg",
     "author": "Mahi Tatavarty",
@@ -198,9 +198,9 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:%22Delectable_Dal_Baati_Churma%22.jpg"
   },
   "taj-mahal": {
-    "src": "/images/taj-mahal.jpg",
-    "width": 2000,
-    "height": 1315,
+    "src": "/images/hd/taj-mahal.jpg",
+    "width": 2880,
+    "height": 1894,
     "alt": "Taj Mahal in Agra viewed across the Charbagh garden and reflecting pool",
     "title": "File:Taj Mahal, Agra, India edit2.jpg",
     "author": "Yann; edited by King of Hearts",
@@ -209,9 +209,9 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Taj_Mahal,_Agra,_India_edit2.jpg"
   },
   "jantar-mantar": {
-    "src": "/images/jantar-mantar.jpg",
-    "width": 2000,
-    "height": 1330,
+    "src": "/images/hd/jantar-mantar.jpg",
+    "width": 2880,
+    "height": 1916,
     "alt": "Red sandstone astronomical instruments at Jantar Mantar observatory, Jaipur",
     "title": "File:20191218 Jantar Mantar, Jaipur 0906 8983 DxO.jpg",
     "author": "Jakub Hałun",
@@ -220,25 +220,25 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:20191218_Jantar_Mantar,_Jaipur_0906_8983_DxO.jpg"
   },
   "ranakpur": {
-    "src": "/images/ranakpur.jpg",
-    "width": 2000,
-    "height": 971,
-    "alt": "White marble Ranakpur Jain Temple with its many spires in the Aravalli hills",
-    "title": "File:Jain Temple Ranakpur.jpg",
-    "author": "Ingo Mehling",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jain_Temple_Ranakpur.jpg"
+    "src": "/images/hd/ranakpur.jpg",
+    "width": 2880,
+    "height": 1373,
+    "alt": "White marble Ranakpur Jain Temple with its many spires and entrance stairs",
+    "title": "File:Ranakpur Jain Temple (54340858042).jpg",
+    "author": "Mustang Joe",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ranakpur_Jain_Temple_(54340858042).jpg"
   },
   "rajasthan-road": {
-    "src": "/images/rajasthan-road.jpg",
-    "width": 2000,
-    "height": 1500,
-    "alt": "Open highway crossing the Thar Desert landscape near Jaisalmer, Rajasthan",
-    "title": "File:Road to the Thar desert, Jaisalmer.jpg",
-    "author": "Mayank Soni",
+    "src": "/images/hd/rajasthan-road.jpg",
+    "width": 2880,
+    "height": 1920,
+    "alt": "Jeep passing a herd of camels on a tree-lined road in Rajasthan",
+    "title": "File:Incredible India with.jpg",
+    "author": "Mukesh sarawag",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Road_to_the_Thar_desert,_Jaisalmer.jpg"
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Incredible_India_with.jpg"
   }
 }

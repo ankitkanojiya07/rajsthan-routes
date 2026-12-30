@@ -1,6 +1,6 @@
 # Before launch: fill these in
 
-Anything still missing shows on the site as a dashed gold **[placeholder]** pill, so gaps are easy to spot.
+Missing details are left out of the site or worded generally, so visitors never see a gap. Fill them in below and they appear automatically.
 
 ## Business details: `src/data/site.ts`
 - [ ] Phone, WhatsApp number (digits with country code), email
@@ -18,12 +18,12 @@ Anything still missing shows on the site as a dashed gold **[placeholder]** pill
 - [ ] Confirm "3 safaris in a shared jeep" for the Wildlife package
 
 ## Content to fill: `src/data/*.ts`
-- [ ] Travel FAQs: 7-day trip cost (3★ and heritage), cancellation summary (`guides.ts`)
+- [ ] Travel FAQs: add real 7-day prices and cancellation charges (`guides.ts`)
 - [ ] `heritageHotels` in `experiences.ts`: only hotels you actually book
 - [ ] Festival dates for 2027 (`festivals` in `experiences.ts`) once announced
 - [ ] Desert camp inclusions: confirm with your camp partners
 - [ ] About page: why you started (one honest sentence, `src/app/about-us/page.tsx`)
-- [ ] Privacy policy and Terms & Cancellation: fill in, then have a lawyer review
+- [ ] Privacy Policy, Terms & Conditions and Refund Policy: add your cancellation charges and refund times, then have a lawyer review
 
 ## Facts to verify (written from general knowledge)
 - [ ] Amber Fort entry fee (₹100 Indian / ₹500 foreign) in the Jaipur FAQs
@@ -34,10 +34,10 @@ Anything still missing shows on the site as a dashed gold **[placeholder]** pill
 - [ ] All distances and drive times (`driveTimes` in `guides.ts` and the itineraries) against Google Maps
 
 ## Images
-- [ ] The photos are from Wikimedia Commons (CC BY / CC BY-SA). The /image-credits/ page gives the attribution these licences require; keep it linked in the footer.
+- [ ] The photos are from Wikimedia Commons (CC BY / CC BY-SA). The /image-credits/ page gives the attribution these licences require; it is linked from Terms & Conditions; keep that link while these photos are in use.
 - [ ] `thar-desert.jpg`: the photographer asks to be contacted before commercial use. That isn't legally binding under CC BY-SA, but it's courteous to ask or swap the photo.
 - [ ] Your own photos (drivers, cars, hotels you use, real trips) will build more trust than stock photos. Replace them over time.
 
 ## Hosting
-- [ ] Set `RESEND_API_KEY`, `ENQUIRY_TO_EMAIL`, `ENQUIRY_FROM_EMAIL` (see `src/app/api/enquiry/route.ts`). Without them, the production form returns an error and points visitors to WhatsApp.
+- [ ] Set `MAIL_USER`, `MAIL_PASS`, `MAIL_TO`, `MAIL_CC` (see `src/app/api/enquiry/route.ts`). Without them, the production form returns an error and points visitors to WhatsApp.
 - [ ] Set `site.url` if the final domain differs from https://www.rajasthanroutes.com

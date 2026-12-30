@@ -25,6 +25,7 @@ export function Img({ name, sizes, className = "", priority, alt }: Props) {
       alt={alt ?? img.alt}
       fill
       sizes={sizes}
+      quality={88}
       priority={priority}
       className={`object-cover ${className}`}
     />

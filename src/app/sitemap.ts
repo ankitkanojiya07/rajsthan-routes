@@ -27,6 +27,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...posts.map((p) => page(`/blog/${p.slug}/`, 0.6, p.updated ?? p.published)),
     page("/about-us/", 0.5),
     page("/contact-us/", 0.6),
-    page("/terms-and-cancellation/", 0.2),
+    page("/terms-and-conditions/", 0.2),
+    page("/refund-policy/", 0.2),
+    page("/llm-info/", 0.3),
   ];
 }

@@ -15,7 +15,7 @@ export default function CreditsPage() {
       <Breadcrumbs items={[{ name: "Image Credits", path: "/image-credits/" }]} />
       <h1 className="mt-6 text-4xl">Image Credits</h1>
       <p className="mt-3 max-w-2xl text-muted">
-        Photographs from Wikimedia Commons, used under the licences listed. Thank you to the photographers.
+        Photographs from Wikimedia Commons, used under the licences listed. We resized them and adjusted contrast, colour and sharpness. Thank you to the photographers.
       </p>
       <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {images.map(([key, img]) => (

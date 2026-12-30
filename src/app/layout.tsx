@@ -29,11 +29,11 @@ export const metadata: Metadata = {
     "Private Rajasthan tours with a car, driver and hand-picked hotels. Jaipur, Udaipur, Jodhpur, Jaisalmer and Ranthambore. Get a free itinerary in 24 hours.",
   applicationName: site.name,
   formatDetection: { telephone: true, email: true, address: false },
-  icons: { icon: "/icon.svg" },
+  icons: { icon: "/icon.png" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#11202a",
+  themeColor: "#13140c",
   width: "device-width",
   initialScale: 1,
 };

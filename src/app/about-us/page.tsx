@@ -3,7 +3,6 @@ import Image from "next/image";
 import { site, team } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/PageHero";
-import { Placeholder } from "@/components/Placeholder";
 import { EnquirySection } from "@/components/EnquirySection";
 
 export const metadata = pageMetadata({
@@ -24,12 +23,12 @@ const steps = [
 
 export default function AboutPage() {
   const r = site.registrations;
-  const regs: [string, string | null][] = [
+  const regs = ([
     ["Rajasthan Tourism registration", r.rajasthanTourism],
     ["Ministry of Tourism approval", r.ministryOfTourism],
     ["IATO membership", r.iato],
     ["GSTIN", r.gst],
-  ];
+  ] as [string, string | null][]).filter(([, value]) => value);
 
   return (
     <>
@@ -38,11 +37,11 @@ export default function AboutPage() {
       <section className="container-x grid gap-12 py-14 sm:py-20 lg:grid-cols-[1.3fr_1fr]">
         <div className="prose-rr text-lg">
           <p>
-            RajasthanRoutes is a tour operator based in {site.address.city ?? <Placeholder label="city" />}, planning private trips across
-            Rajasthan since {site.foundedYear ?? <Placeholder label="year" />}. <Placeholder label="One honest sentence about why you started" />
+            RajasthanRoutes is a tour operator based in {site.address.city}, planning private trips across
+            Rajasthan{site.foundedYear && ` since ${site.foundedYear}`}. Every trip has its own car and driver, and a route you can change before you pay.
           </p>
           <p>
-            We work with {site.driverCount ?? <Placeholder label="number" />} drivers and {site.hotelCount ?? <Placeholder label="number" />} hotels
+            We work with {site.driverCount ? `${site.driverCount} drivers` : "drivers who know the routes"} and {site.hotelCount ? `${site.hotelCount} hotels` : "hotels"}{" "}
             we have visited ourselves. When you book, one trip manager handles your plan from first message to drop-off.
           </p>
           <p>
@@ -58,7 +57,7 @@ export default function AboutPage() {
                 <span className="grid size-8 shrink-0 place-items-center rounded-full bg-terracotta text-sm font-semibold text-indigo-dark">{i + 1}</span>
                 <span className="pt-1">
                   {s === "PAY" ? (
-                    <>You pay {site.depositPercent ? `${site.depositPercent}%` : <Placeholder label="X%" />} to confirm.</>
+                    <>You pay {site.depositPercent ? `${site.depositPercent}%` : "a deposit"} to confirm.</>
                   ) : (
                     s
                   )}
@@ -69,10 +68,10 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {team.length > 0 && (
       <section className="bg-white py-14 sm:py-20" aria-labelledby="team-heading">
         <div className="container-x">
           <h2 id="team-heading" className="text-3xl">Our team</h2>
-          {team.length ? (
             <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {team.map((m) => (
                 <li key={m.name} className="card overflow-hidden">
@@ -89,25 +88,23 @@ export default function AboutPage() {
                 </li>
               ))}
             </ul>
-          ) : (
-            <p className="mt-4 text-muted">
-              <Placeholder label="Add team members in src/data/site.ts: photo, name, role, one line each. Include drivers if they agree." />
-            </p>
-          )}
         </div>
       </section>
+      )}
 
+      {regs.length > 0 && (
       <section className="container-x py-14 sm:py-20" aria-labelledby="reg-heading">
         <h2 id="reg-heading" className="text-3xl">Registrations</h2>
         <dl className="mt-6 grid gap-4 sm:grid-cols-2">
           {regs.map(([label, value]) => (
             <div key={label} className="card p-5">
               <dt className="text-sm text-muted">{label}</dt>
-              <dd className="mt-1 font-semibold">{value ?? <Placeholder label="number" />}</dd>
+              <dd className="mt-1 font-semibold">{value}</dd>
             </div>
           ))}
         </dl>
       </section>
+      )}
 
       <EnquirySection source="About page" />
     </>

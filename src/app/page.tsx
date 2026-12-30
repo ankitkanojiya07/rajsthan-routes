@@ -2,7 +2,7 @@ import Link from "next/link";
 import { destinations } from "@/data/destinations";
 import { packages } from "@/data/packages";
 import { experiences } from "@/data/experiences";
-import { registrationLine, reviews, site } from "@/data/site";
+import { reviews, site } from "@/data/site";
 import type { FAQ } from "@/data/types";
 import { pageMetadata } from "@/lib/seo";
 import { Img } from "@/components/Img";
@@ -10,7 +10,6 @@ import { DestinationTile, ExperienceCard, PackageCard } from "@/components/Cards
 import { SectionHeading } from "@/components/PageHero";
 import { Faq } from "@/components/Faq";
 import { EnquirySection } from "@/components/EnquirySection";
-import { Placeholder } from "@/components/Placeholder";
 
 export const metadata = pageMetadata({
   title: "Rajasthan Tour Packages 2026–27 | RajasthanRoutes",
@@ -36,13 +35,12 @@ const reasons = [
 ];
 
 export default function HomePage() {
-  const reg = registrationLine();
   return (
     <>
       {/* Hero */}
       <section className="relative isolate -mt-px overflow-hidden bg-indigo-dark">
-        <Img name="hero" sizes="100vw" priority className="-z-20 object-[70%_45%]" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-black/75 via-black/40 to-black/10" />
+        <Img name="hero" sizes="(max-width: 767px) 200vw, 100vw" priority className="-z-20 object-[60%_55%]" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-black/65 via-black/25 to-transparent" />
         <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-black/50 to-transparent" />
         <div className="container-x flex min-h-[38rem] flex-col justify-center py-24 sm:min-h-[42rem] lg:min-h-[46rem]">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-sand-300">Private Rajasthan tours</p>
@@ -57,26 +55,6 @@ export default function HomePage() {
             <Link href="/contact-us/#enquiry" className="btn-outline-light px-6 py-3 text-base">Get a Free Itinerary</Link>
           </div>
         </div>
-      </section>
-
-      {/* Trust strip */}
-      <section aria-label="Why book with us" className="border-b border-line bg-white">
-        <ul className="container-x grid grid-cols-2 gap-x-6 gap-y-3 py-5 text-sm font-medium sm:flex sm:flex-wrap sm:items-center sm:justify-between">
-          {["Private car & driver", "24-hour itinerary reply"].map((t) => (
-            <li key={t} className="flex items-center gap-2">
-              <span aria-hidden className="size-1.5 rounded-full bg-terracotta" />
-              {t}
-            </li>
-          ))}
-          <li className="flex items-center gap-2">
-            <span aria-hidden className="size-1.5 rounded-full bg-terracotta" />
-            Pay {site.depositPercent ? `${site.depositPercent}%` : <Placeholder label="X%" />} to confirm
-          </li>
-          <li className="col-span-2 flex items-center gap-2">
-            <span aria-hidden className="size-1.5 rounded-full bg-terracotta" />
-            {reg ?? <Placeholder label="Rajasthan Tourism / MoT registration no." />}
-          </li>
-        </ul>
       </section>
 
       {/* Packages */}

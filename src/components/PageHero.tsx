@@ -51,8 +51,8 @@ export function PageHero({
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-indigo-dark">
-      <Img name={image} sizes="100vw" priority className="-z-20" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/45 to-black/20" />
+      <Img name={image} sizes="(max-width: 767px) 170vw, 100vw" priority className={`-z-20 ${image === "mount-abu" ? "object-[50%_62%]" : "object-[50%_20%]"}`} />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
       <div className="container-x flex min-h-[22rem] flex-col justify-end pb-10 pt-24 sm:min-h-[28rem] sm:pb-14">
         <Breadcrumbs items={crumbs} light />
         {eyebrow && <p className="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-sand-300">{eyebrow}</p>}

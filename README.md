@@ -31,4 +31,4 @@ Content text supports `[link](/path/)`, `**bold**` and `{{placeholder}}`.
 - Every content page links to packages, city pages and the enquiry form
 
 ## Deploy
-Vercel works out of the box (import the `web/` folder). Set the three `RESEND_*`/`ENQUIRY_*` environment variables for the enquiry form. See `PLACEHOLDERS.md` before going live.
+Vercel works out of the box (import the `web/` folder). Set the four `MAIL_*` environment variables for the enquiry form. See `PLACEHOLDERS.md` before going live.

@@ -31,7 +31,7 @@ export default function ExperiencesHub() {
             className={`group relative isolate flex min-h-[20rem] overflow-hidden rounded-2xl ${i === 0 ? "sm:col-span-2 lg:row-span-2 lg:min-h-full" : ""}`}
           >
             <Img name={e.image} sizes="(min-width: 1024px) 50vw, 100vw" className="-z-10 transition-transform duration-500 group-hover:scale-105" />
-            <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+            <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
             <div className="mt-auto p-6">
               <h2 className="text-2xl text-white sm:text-3xl">{e.name}</h2>
               <p className="mt-2 max-w-md text-white/85">{e.summary}</p>

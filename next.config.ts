@@ -5,9 +5,13 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   images: {
     formats: ["image/avif", "image/webp"],
-    deviceSizes: [640, 828, 1080, 1280, 1600, 2000],
+    qualities: [75, 88],
+    deviceSizes: [640, 828, 1080, 1280, 1600, 2000, 2560, 2880],
   },
   poweredByHeader: false,
+  async redirects() {
+    return [{ source: "/terms-and-cancellation", destination: "/terms-and-conditions/", permanent: true }];
+  },
 };
 
 export default nextConfig;

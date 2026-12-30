@@ -4,7 +4,6 @@ import { packages } from "@/data/packages";
 import { guides } from "@/data/guides";
 import { registrationLine, site, whatsappLink } from "@/data/site";
 import { Logo } from "./Logo";
-import { Placeholder } from "./Placeholder";
 
 const topDestinations = ["jaipur", "udaipur", "jodhpur", "jaisalmer", "ranthambore", "pushkar"];
 
@@ -45,23 +44,19 @@ export function Footer() {
           <Logo light />
           <p className="mt-4 max-w-xs text-[0.95rem] leading-relaxed text-white/75">
             RajasthanRoutes plans private tours across Rajasthan with a car, driver and hotels booked for you. Based in{" "}
-            {site.address.city ?? <Placeholder label="city" />}.
+            {site.address.city}.
           </p>
           <div className="mt-5 space-y-1.5 text-[0.95rem]">
-            <p>
-              {site.phone ? (
+            {site.phone && (
+              <p>
                 <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="hover:underline">{site.phone}</a>
-              ) : (
-                <Placeholder label="phone" />
-              )}
-            </p>
-            <p>
-              {wa ? (
+              </p>
+            )}
+            {wa && (
+              <p>
                 <a href={wa} className="text-[#5fd394] hover:underline" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
-              ) : (
-                <Placeholder label="WhatsApp number" />
-              )}
-            </p>
+              </p>
+            )}
           </div>
         </div>
         <Col
@@ -81,9 +76,10 @@ export function Footer() {
             { label: "About Us", href: "/about-us/" },
             { label: "Contact", href: "/contact-us/" },
             { label: "Blog", href: "/blog/" },
+            { label: "Terms & Conditions", href: "/terms-and-conditions/" },
             { label: "Privacy Policy", href: "/privacy-policy/" },
-            { label: "Terms & Cancellation", href: "/terms-and-cancellation/" },
-            { label: "Image Credits", href: "/image-credits/" },
+            { label: "Refund Policy", href: "/refund-policy/" },
+            { label: "LLM Info", href: "/llm-info/" },
             { label: "Sitemap", href: "/sitemap.xml" },
           ]}
         />
@@ -91,7 +87,8 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="container-x flex flex-col gap-3 py-6 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {year} {site.name} · {reg ?? <Placeholder label="registration number" />}
+            © {year} {site.name}
+            {reg && ` · ${reg}`}
           </p>
           {socials.length > 0 && (
             <ul className="flex gap-3">

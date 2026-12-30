@@ -1,12 +1,11 @@
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
-import { Placeholder } from "./Placeholder";
 
-const TOKEN = /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|\{\{[^}]+\}\})/g;
+const TOKEN = /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/g;
 
 /**
  * Renders the small inline syntax used in content files:
- * [text](/internal/ or https://external), **bold**, {{placeholder}}.
+ * [text](/internal/ or https://external) and **bold**.
  * Links and bold may nest one level (e.g. **[Jaipur](/destinations/jaipur/)**).
  */
 export function Inline({ text }: { text: string }): ReactNode {
@@ -28,8 +27,6 @@ export function Inline({ text }: { text: string }): ReactNode {
     }
     const bold = /^\*\*(.+)\*\*$/.exec(part);
     if (bold) return <strong key={i}><Inline text={bold[1] ?? ""} /></strong>;
-    const ph = /^\{\{(.+)\}\}$/.exec(part);
-    if (ph) return <Placeholder key={i} label={ph[1] ?? ""} />;
     return <Fragment key={i}>{part}</Fragment>;
   });
 }
